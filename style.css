@@ -1,0 +1,320 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f9;
+}
+
+nav {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #333;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffcc00;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+  color: #333;
+}
+
+.container {
+  width: 90%;       /* ocupa el 90% del ancho disponible */
+  max-width: 400px; /* pero nunca más de 400px */
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  text-transform: uppercase;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 10px 5px 0 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.registro {
+  margin-top: 15px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.registro.atendiendo {
+  background-color: #d4f4d4;
+  border-left: 5px solid green;
+}
+
+.registro span {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.registro .acciones {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.registro .acciones button {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.registro .acciones button:nth-child(1) {
+  background-color: #4caf50; /* Atender */
+  color: white;
+}
+
+.registro .acciones button:nth-child(2) {
+  background-color: #2196f3; /* Editar */
+  color: white;
+}
+
+.registro .acciones button:nth-child(3) {
+  background-color: #f44336; /* Eliminar */
+  color: white;
+}
+
+.registro .acciones button:nth-child(4) {
+  background-color: #ff9800; /* Cola o Atendido */
+  color: white;
+}
+
+#estadisticas {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #eef;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;   /* menú se pone en columna */
+    align-items: center;
+  }
+
+  .botones {
+    flex-direction: column;   /* botones uno debajo del otro */
+    width: 100%;
+  }
+
+  button {
+    width: 100%;              /* botones ocupan todo el ancho */
+    margin: 5px 0;
+  }
+
+  .container {
+    width: 95%;               /* ocupa casi todo el ancho en móviles */
+    max-width: none;           /* sin límite fijo */
+  }
+
+  h1 {
+    font-size: 1.5rem;         /* título más pequeño en móviles */
+  }
+
+  label, input, select, button {
+    font-size: 0.9rem;         /* texto más compacto */
+  }
+
+  .registro {
+    font-size: 0.8rem;
+  }
+}
+
+/* --- Responsive lista de mascotas --- */
+@media (max-width: 600px) {
+  .registro {
+    flex-direction: column;      /* texto y botones en columna */
+    align-items: flex-start;     /* alineados a la izquierda */
+  }
+
+  .registro span {
+    margin-bottom: 10px;         /* espacio entre texto y botones */
+  }
+
+  .registro .acciones {
+    margin-top: 5px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;             /* que los botones se acomoden si no caben */
+    gap: 5px;                    /* espacio entre botones */
+  }
+
+  .registro .acciones button {
+    flex: 1;                     /* cada botón ocupa el mismo ancho */
+    min-width: 45%;              /* asegura que no sean demasiado pequeños */
+  }
+}
+
+/* --- Colores por servicio --- */
+.registro[data-servicio="Baño"] {
+  border-left: 5px solid #00aaff;   /* azul para baño */
+}
+
+.registro[data-servicio="Corte"] {
+  border-left: 5px solid #33cc33;   /* verde para corte */
+}
+
+.registro[data-servicio="Consulta"] {
+  border-left: 5px solid #ff9933;   /* naranja para consulta */
+}
+
+.registro .info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 5px;
+  align-items: start;
+  position: relative;
+}
+
+.registro .nombre {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.registro .servicio {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.registro .estado {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #999;
+  padding: 5px 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* --- Login --- */
+.login-container {
+  width: 90%;
+  max-width: 300px;
+  margin: 80px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background-color: #45a049;
+}
+
+.logout {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.logout button {
+  background-color: #f44336; /* rojo */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout button:hover {
+  background-color: #d32f2f;
+}
+
+
+#userNameDisplay {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #333;
+}

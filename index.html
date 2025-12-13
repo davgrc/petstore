@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PET STORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<body>
+
+  <!-- Página de Login -->
+  <div class="login-container" id="loginContainer">
+    <h2>Iniciar sesión</h2>
+    <form id="loginForm">
+      <label for="usuario">Usuario:</label>
+      <input type="text" id="usuario" required>
+
+      <label for="clave">Contraseña:</label>
+      <input type="password" id="clave" required>
+
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- Dashboard (oculto al inicio) -->
+  <div class="container" id="dashboard" style="display:none;">
+    <h1>PET STORE</h1>
+
+    <form id="petForm">
+      <label for="nombre">Nombre de la mascota:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="servicio">Servicio realizado:</label>
+      <select id="servicio" required>
+        <option value="Baño">Baño</option>
+        <option value="Corte">Corte</option>
+        <option value="Consulta">Consulta</option>
+      </select>
+
+      <div class="botones">
+        <button type="submit">Registrar</button>
+        <button type="button" onclick="mostrarLista()">Lista</button>
+        <button type="button" onclick="toggleEstadisticas()">Estadísticas</button>
+      </div>
+    </form>
+
+    <div id="listaRegistros"></div>
+    <div id="estadisticas" style="display:none;"></div>
+
+<!-- Botón de cerrar sesión -->
+<div class="logout">
+  <button id="logoutBtn">Cerrar sesión</button>
+  <p id="userNameDisplay"></p> <!-- Aquí aparecerá el nombre -->
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
