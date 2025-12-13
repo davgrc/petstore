@@ -2,18 +2,16 @@
 loginForm.addEventListener('submit', function(e) {
   e.preventDefault();
   const usuario = document.getElementById('usuario').value.trim().toLowerCase();
-  const clave = document.getElementById('clave').value.trim();
+const clave = document.getElementById('clave').value.trim();
 
-  if (usuario === "admin" && clave === "1234") {
-    alert("Bienvenido " + usuario);
-    loginContainer.style.display = 'none';
-    dashboard.style.display = 'block';
-
-    // Mostrar nombre debajo de cerrar sesión
-    document.getElementById('userNameDisplay').textContent = "Usuario: " + usuario;
-  } else {
-    alert("Usuario o contraseña incorrectos");
-  }
+if (usuario === "admin" && clave === "1234") {
+  alert("Bienvenido " + usuario);
+  loginContainer.style.display = 'none';
+  dashboard.style.display = 'block';
+  document.getElementById('userNameDisplay').textContent = "Usuario: " + usuario;
+} else {
+  alert("Usuario o contraseña incorrectos");
+}
 });
 
 // --- LOGOUT ---
