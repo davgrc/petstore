@@ -1,7 +1,7 @@
 // --- LOGIN ---
 loginForm.addEventListener('submit', function(e) {
   e.preventDefault();
-  const usuario = document.getElementById('usuario').value.trim();
+  const usuario = document.getElementById('usuario').value.trim().toLowerCase();
   const clave = document.getElementById('clave').value.trim();
 
   if (usuario === "admin" && clave === "1234") {
