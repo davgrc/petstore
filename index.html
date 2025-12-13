@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -55,4 +56,48 @@
 </div>
   <script src="script.js"></script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>PET STORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Misión</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <h1>PET STORE</h1>
+
+  <div class="container">
+    <form id="petForm">
+      <label for="nombre">Nombre de la mascota:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="servicio">Servicio realizado:</label>
+      <select id="servicio" required>
+        <option value="Baño">Baño</option>
+        <option value="Corte">Corte</option>
+        <option value="Consulta">Consulta</option>
+      </select>
+
+      <div class="botones">
+        <button type="submit">Registrar</button>
+        <button type="button" onclick="mostrarLista()">Lista</button>
+        <button type="button" onclick="toggleEstadisticas()">Estadísticas</button>
+      </div>
+    </form>
+
+    <div id="listaRegistros"></div>
+    <div id="estadisticas" style="display:none;"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+>>>>>>> 96b5d70c6b9a6e418bcb2fa229790bfa1707fea0
 </html>

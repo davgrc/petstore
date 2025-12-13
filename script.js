@@ -27,7 +27,6 @@ logoutBtn.addEventListener('click', () => {
   document.getElementById('userNameDisplay').textContent = '';
 });
 
-
 const form = document.getElementById('petForm');
 const lista = document.getElementById('listaRegistros');
 const estadisticas = document.getElementById('estadisticas');
@@ -58,40 +57,39 @@ function actualizarLista() {
     }
 
     const info = document.createElement('div');
-info.classList.add('info');
+    info.classList.add('info');
 
-const nombre = document.createElement('div');
-nombre.classList.add('nombre');
-nombre.textContent = mascota.nombre;
+    const nombre = document.createElement('div');
+    nombre.classList.add('nombre');
+    nombre.textContent = mascota.nombre;
 
-const servicio = document.createElement('div');
-servicio.classList.add('servicio');
-servicio.textContent = mascota.servicio;
+    const servicio = document.createElement('div');
+    servicio.classList.add('servicio');
+    servicio.textContent = mascota.servicio;
 
-const estado = document.createElement('div');
-estado.classList.add('estado');
-estado.textContent = mascota.estado;
+    const estado = document.createElement('div');
+    estado.classList.add('estado');
+    estado.textContent = mascota.estado;
 
-info.appendChild(nombre);
-info.appendChild(servicio);
-info.appendChild(estado);
+    info.appendChild(nombre);
+    info.appendChild(servicio);
+    info.appendChild(estado);
 
     const acciones = document.createElement('div');
     acciones.classList.add('acciones');
 
     if (mascota.estado === "En espera") {
-  acciones.innerHTML = `
-    <button onclick="atender(${index})">Atender</button>
-    <button onclick="editar(${index})">Editar</button>
-    <button onclick="eliminar(${index})">Eliminar</button>
-  `;
-
+      acciones.innerHTML = `
+        <button onclick="atender(${index})">Atender</button>
+        <button onclick="editar(${index})">Editar</button>
+        <button onclick="eliminar(${index})">Eliminar</button>
+      `;
     } else if (mascota.estado === "Atendiendo") {
-  acciones.innerHTML = `
-    <button onclick="marcarAtendido(${index})">Atendido</button>
-    <button onclick="moverCola(${index})">Cola</button>
-  `;
-}
+      acciones.innerHTML = `
+        <button onclick="marcarAtendido(${index})">Atendido</button>
+        <button onclick="moverCola(${index})">Cola</button>
+      `;
+    }
 
     div.appendChild(info);
     div.appendChild(acciones);
